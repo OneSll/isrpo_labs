@@ -1,0 +1,83 @@
+openapi: 3.0.3
+info:
+  title: Booking API
+  version: 1.0.0
+servers:
+- url: /
+paths:
+  /users:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/User"
+        required: true
+      responses:
+        "200":
+          description: OK
+      summary: Create user
+  /properties:
+    get:
+      responses:
+        "200":
+          description: OK
+      summary: List properties
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Property"
+        required: true
+      responses:
+        "200":
+          description: OK
+      summary: Create property
+  /bookings:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Booking"
+        required: true
+      responses:
+        "200":
+          description: OK
+      summary: Create booking
+components:
+  schemas:
+    User:
+      example:
+        name: name
+        id: 0
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+      type: object
+    Property:
+      example:
+        id: 0
+        title: title
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+      type: object
+    Booking:
+      example:
+        id: 0
+        userId: 6
+        propertyId: 1
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        propertyId:
+          type: integer
+      type: object
